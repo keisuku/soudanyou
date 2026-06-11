@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Store, Trophy, Sparkles } from "lucide-react";
+import { Home, Search, MessageCircle, Heart } from "lucide-react";
 
 const items = [
   { href: "/", label: "ホーム", Icon: Home, matches: (p: string) => p === "/" },
-  { href: "/#search", label: "店舗", Icon: Store, matches: (p: string) => p === "/wines" },
-  { href: "/#ranking", label: "殿堂入り", Icon: Trophy, matches: (p: string) => p === "/compare" },
-  { href: "/quiz", label: "特集", Icon: Sparkles, matches: (p: string) => p === "/quiz" },
+  { href: "/wines", label: "探す", Icon: Search, matches: (p: string) => p.startsWith("/wines") },
+  { href: "/posts", label: "タイムライン", Icon: MessageCircle, matches: (p: string) => p === "/posts" },
+  { href: "/favorites", label: "お気に入り", Icon: Heart, matches: (p: string) => p === "/favorites" },
 ];
 
 export function MobileBottomNav() {

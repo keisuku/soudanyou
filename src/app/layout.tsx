@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { CompareTray } from "@/components/wine/compare-tray";
 
@@ -54,10 +56,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FDFAF6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0a0d" },
-  ],
+  themeColor: "#3A0A18",
 };
 
 export default function RootLayout({
@@ -67,11 +66,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className="h-full antialiased">
-      <body
-        className="min-h-full flex flex-col"
-        style={{ fontFamily: "system-ui, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif" }}
-      >
+      <body className="min-h-full flex flex-col">
+        <Header />
         <main className="flex-1 pb-16 md:pb-0">{children}</main>
+        <Footer />
         <CompareTray />
         <MobileBottomNav />
         <Script

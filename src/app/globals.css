@@ -1,59 +1,38 @@
 @import "tailwindcss";
 
+/* ブランド色は固定。OSのダークモードで dark: が発動しないようクラス方式に固定 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #faf7f2;
-  --foreground: #2d2320;
+  /* ブランド固定パレット（夜のワインバー × クリーム） */
+  --background: #faf6ef;
+  --foreground: #271418;
   --card: #ffffff;
-  --card-foreground: #2d2320;
+  --card-foreground: #271418;
   --popover: #ffffff;
-  --popover-foreground: #2d2320;
-  --primary: #e24c6e;
+  --popover-foreground: #271418;
+  --primary: #8b0d2f;
   --primary-foreground: #ffffff;
-  --secondary: #f3ece4;
+  --secondary: #f3ece0;
   --secondary-foreground: #5a4a3f;
-  --muted: #f3ece4;
-  --muted-foreground: #8a7a6e;
-  --accent: #7c5ce0;
-  --accent-foreground: #ffffff;
+  --muted: #f3ece0;
+  --muted-foreground: #7a6a60;
+  --accent: #f3ece0;
+  --accent-foreground: #5a4a3f;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e8ddd2;
-  --input: #e8ddd2;
-  --ring: #e24c6e;
-  --gold: #e8a830;
-  --wine-red: #c23b5a;
-  --wine-white: #e6c84a;
-  --wine-rose: #f0a0b8;
-  --wine-sparkling: #5bc0de;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f0a0d;
-    --foreground: #f5ebe0;
-    --card: #1a1014;
-    --card-foreground: #f5ebe0;
-    --popover: #1a1014;
-    --popover-foreground: #f5ebe0;
-    --primary: #f06080;
-    --primary-foreground: #ffffff;
-    --secondary: #2a1e25;
-    --secondary-foreground: #e8d9cb;
-    --muted: #2a1e25;
-    --muted-foreground: #b5a296;
-    --accent: #9b7de8;
-    --accent-foreground: #ffffff;
-    --destructive: #ef4444;
-    --destructive-foreground: #ffffff;
-    --border: #3a2a32;
-    --input: #3a2a32;
-    --ring: #f06080;
-    --gold: #f0b84e;
-    --wine-red: #e85070;
-    --wine-white: #f0d868;
-    --wine-rose: #f4b2c4;
-    --wine-sparkling: #6bcfed;
-  }
+  --border: #e9e0d2;
+  --input: #e9e0d2;
+  --ring: #8b0d2f;
+  --gold: #c9a227;
+  --cream: #f5edda;
+  --wine-night: #23060f;
+  --wine-deep: #3a0a18;
+  --wine-mid: #5c0e23;
+  --wine-red: #8b1a2b;
+  --wine-white: #c8a94e;
+  --wine-rose: #d2738c;
+  --wine-sparkling: #3e7d6e;
 }
 
 @theme inline {
@@ -75,20 +54,27 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-gold: var(--gold);
+  --color-cream: var(--cream);
+  --color-wine-night: var(--wine-night);
+  --color-wine-deep: var(--wine-deep);
+  --color-wine-mid: var(--wine-mid);
   --color-wine-red: var(--wine-red);
   --color-wine-white: var(--wine-white);
   --color-wine-rose: var(--wine-rose);
   --color-wine-sparkling: var(--wine-sparkling);
   --font-sans: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  --font-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
   --font-mono: ui-monospace, monospace;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
+  --shadow-card: 0 10px 30px -12px rgb(35 6 15 / 0.18);
+  --shadow-float: 0 24px 60px -20px rgb(35 6 15 / 0.35);
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 body {
@@ -96,6 +82,35 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), "Hiragino Kaku Gothic ProN", "Noto Sans JP",
     sans-serif;
+}
+
+/* セクション見出し上のゴールドの小ラベル */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.section-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ダーク面のビネット質感 */
+.texture-dark {
+  background-image: radial-gradient(
+      120% 90% at 50% 0%,
+      rgb(139 13 47 / 0.25) 0%,
+      transparent 60%
+    ),
+    radial-gradient(100% 100% at 50% 100%, rgb(0 0 0 / 0.45) 0%, transparent 55%);
 }
 
 /* Scrollbar styling */
