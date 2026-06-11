@@ -227,4 +227,8 @@ export const countryCategories: CountryCategoryDef[] = [
   { country: "Australia", label: "オーストラリア" },
   { country: "Germany", label: "ドイツ" },
   { country: "Japan", label: "日本" },
+  { country: "United States", label: "アメリカ" },
+  { country: "Portugal", label: "ポルトガル" },
+  { country: "Moldova", label: "モルドバ" },
+  { country: "New Zealand", label: "ニュージーランド" },
 ];
